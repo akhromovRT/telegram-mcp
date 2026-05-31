@@ -12,8 +12,13 @@
 
 import asyncio
 import json
+import os
 import sys
 from datetime import date
+
+# Корень репозитория в sys.path, чтобы `uv run scripts/birthdays_today.py`
+# находил пакет telegram_mcp (он не установлен, импортируется из исходников).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from telethon import functions
 

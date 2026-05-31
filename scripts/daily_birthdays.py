@@ -25,6 +25,10 @@ import sys
 import urllib.request
 from pathlib import Path
 
+# Корень репозитория в sys.path, чтобы `uv run scripts/daily_birthdays.py`
+# находил пакет telegram_mcp (он не установлен, импортируется из исходников).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from telethon import functions
 
 from telegram_mcp.runtime import get_client, ensure_connected
