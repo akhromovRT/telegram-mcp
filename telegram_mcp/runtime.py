@@ -241,6 +241,14 @@ def _build_client(session: Any, label: str) -> TelegramClient:
         kwargs["proxy"] = proxy
     if connection is not None:
         kwargs["connection"] = connection
+    # Через нестабильный прокси первый коннект до DC Telegram часто превышает
+    # дефолтные 10s ("Proxy connection timed out: 10"). Поднимаем таймаут и
+    # число ретраев, чтобы медленный-но-рабочий прокси доводил коннект до конца.
+    # Все значения переопределяемы через env.
+    kwargs.setdefault("timeout", int(os.getenv("TELEGRAM_CONNECT_TIMEOUT", "30")))
+    kwargs.setdefault("connection_retries", int(os.getenv("TELEGRAM_CONNECTION_RETRIES", "10")))
+    kwargs.setdefault("retry_delay", int(os.getenv("TELEGRAM_RETRY_DELAY", "2")))
+    kwargs.setdefault("request_retries", int(os.getenv("TELEGRAM_REQUEST_RETRIES", "10")))
     return TelegramClient(session, TELEGRAM_API_ID, TELEGRAM_API_HASH, **kwargs)
 
 
